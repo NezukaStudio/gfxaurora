@@ -2,7 +2,9 @@
   const translations = {
     en: {
       pageTitle: 'Aurora Space — Download',
-      subtitle: 'Access your favorite games with Aurora.',
+      taglineLead: 'Your games. ',
+      taglineAccent: 'One space.',
+      subtitle: 'Access, manage, and launch your favorite games with Aurora — built for a smooth, distraction-free experience on Android.',
       language: 'Language',
       help: 'Help',
       support: 'Support',
@@ -12,7 +14,9 @@
     },
     id: {
       pageTitle: 'Aurora Space — Download',
-      subtitle: 'Akses game favoritmu dengan Aurora.',
+      taglineLead: 'Game kamu. ',
+      taglineAccent: 'Satu ruang.',
+      subtitle: 'Akses, kelola, dan jalankan game favoritmu dengan Aurora — dirancang untuk pengalaman yang ringan dan fokus di Android.',
       language: 'Bahasa',
       help: 'Bantuan',
       support: 'Support',
@@ -29,6 +33,7 @@
   const drawer = document.getElementById('nav-drawer');
   const scrim = document.getElementById('drawer-scrim');
   const toast = document.getElementById('download-toast');
+  const pageTagline = document.getElementById('page-tagline');
   const pageSubtitle = document.getElementById('page-subtitle');
   const labelLanguage = document.getElementById('label-language');
   const labelCommunity = document.getElementById('label-community');
@@ -43,6 +48,12 @@
     const t = translations[currentLang];
     document.documentElement.lang = currentLang;
     document.title = t.pageTitle;
+    pageTagline.textContent = '';
+    pageTagline.append(document.createTextNode(t.taglineLead));
+    const accent = document.createElement('span');
+    accent.className = 'tagline__accent';
+    accent.textContent = t.taglineAccent;
+    pageTagline.append(accent);
     pageSubtitle.textContent = t.subtitle;
     labelLanguage.textContent = t.language;
     labelCommunity.textContent = t.help;
