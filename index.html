@@ -1,1 +1,109 @@
-Hello World
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GFX Aurora — Download</title>
+  <meta name="description" content="Download GFX Aurora untuk Android. Tersedia versi arm64-v8a-sdk30 dan arm32.">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="download-hub" aria-labelledby="page-title">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+          <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+        </svg>
+      </div>
+
+      <h1 id="page-title" class="title">GFX Aurora</h1>
+      <p class="subtitle">Pilih versi arsitektur perangkat kamu untuk mulai mengunduh.</p>
+
+      <div class="button-group" role="group" aria-label="Pilihan download GFX Aurora">
+        <!-- Ganti href="#download-arm64" dengan link file APK arm64-v8a-sdk30 -->
+        <a
+          id="btn-download-arm64"
+          class="download-btn download-btn--primary"
+          href="#download-arm64"
+          data-arch="arm64-v8a-sdk30"
+          aria-label="Download Now arm64-v8a-sdk30"
+        >
+          <span class="download-btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12" />
+              <path d="M7 10l5 5 5-5" />
+              <path d="M5 19h14" />
+            </svg>
+          </span>
+          <span class="download-btn__content">
+            <span class="download-btn__title">Download Now</span>
+            <span class="download-btn__subtitle">download arm64-v8a-sdk30</span>
+          </span>
+        </a>
+
+        <!-- Ganti href="#download-arm32" dengan link file APK arm32 -->
+        <a
+          id="btn-download-arm32"
+          class="download-btn download-btn--secondary"
+          href="#download-arm32"
+          data-arch="arm32"
+          aria-label="Download Now arm32"
+        >
+          <span class="download-btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12" />
+              <path d="M7 10l5 5 5-5" />
+              <path d="M5 19h14" />
+            </svg>
+          </span>
+          <span class="download-btn__content">
+            <span class="download-btn__title">Download Now</span>
+            <span class="download-btn__subtitle">download arm32</span>
+          </span>
+        </a>
+      </div>
+
+      <p class="helper-note">Kebanyakan HP Android modern menggunakan <strong>arm64-v8a-sdk30</strong>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>gfxaurora.my.id</span>
+  </footer>
+
+  <div id="download-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('download-toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 2800);
+      }
+
+      document.querySelectorAll('.download-btn').forEach((button) => {
+        button.addEventListener('click', (event) => {
+          const href = button.getAttribute('href') || '';
+          if (href.startsWith('#download-')) {
+            event.preventDefault();
+            const arch = button.getAttribute('data-arch') || '';
+            showToast(`Link download ${arch} belum diatur.`);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
