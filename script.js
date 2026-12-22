@@ -2,7 +2,7 @@
   const translations = {
     en: {
       pageTitle: 'Aurora Space — Download',
-      subtitle: 'Choose your device architecture to start downloading.',
+      subtitle: 'Access your favorite games with Aurora.',
       language: 'Language',
       help: 'Help',
       support: 'Support',
@@ -12,7 +12,7 @@
     },
     id: {
       pageTitle: 'Aurora Space — Download',
-      subtitle: 'Pilih arsitektur perangkat kamu untuk mulai mengunduh.',
+      subtitle: 'Akses game favoritmu dengan Aurora.',
       language: 'Bahasa',
       help: 'Bantuan',
       support: 'Support',
