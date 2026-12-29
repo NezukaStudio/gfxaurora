@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aurora Space — Download</title>
   <meta name="description" content="Your games. One space. Access your favorite games with Aurora.">
-  <meta name="theme-color" content="#101510">
+  <meta name="theme-color" content="#080d0a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aurora Space">
   <meta property="og:title" content="Aurora Space — Download">
@@ -26,13 +26,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
 </head>
 <body>
   <div class="aurora-bg" aria-hidden="true">
+    <canvas id="earth-aurora-canvas" class="earth-canvas"></canvas>
     <span class="aurora-band aurora-band--one"></span>
     <span class="aurora-band aurora-band--two"></span>
     <span class="aurora-band aurora-band--three"></span>
+    <span class="aurora-scrim"></span>
   </div>
 
   <header class="toolbar">
@@ -193,6 +195,7 @@
 
   <div id="download-toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=5"></script>
+  <script src="assets/js/earth-aurora.js?v=2"></script>
+  <script src="assets/js/app.js?v=6"></script>
 </body>
 </html>
